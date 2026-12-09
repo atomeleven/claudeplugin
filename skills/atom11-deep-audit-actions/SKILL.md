@@ -50,8 +50,8 @@ fine; a wrong report is not.
 3. **Partial work says it is partial.** "Scored 5 of 14 rules", and name the
    ones not scored. Never let a sample stand for the whole account.
 4. **Save tool answers exactly, with their page info.** Each saved file is a
-   list of the query_data answers, copied unchanged, each keeping `rows`,
-   `page`, `total_pages`, `total_count`, `has_next`. The scripts treat any
+   list of the query_data answers, copied unchanged, each keeping `columns`,
+   `rows`, `page`, `total_pages`, `total_count`, `has_next`. The scripts treat any
    file that does not prove `rows == total_count` and every page present as
    **not checked**. Keep reads small (only the columns needed, `grain: []`
    totals, `total_count` counts) so copying stays exact; never rebuild rows

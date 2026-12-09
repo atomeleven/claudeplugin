@@ -115,9 +115,12 @@ can change which rows qualify. Do not compare a term-qualified total with an
 account-qualified total as if they were identical.
 
 Successful direct-query envelopes include `dataset_id`, `dataset_version`,
-`rows`, `page`, `page_size`, `total_count`, `has_next`, `has_previous`, `result_coverage`,
+`columns`, `rows`, `page`, `page_size`, `total_count`, `has_next`, `has_previous`, `result_coverage`,
 `analysis_policy`, `scope`, `freshness`, `as_of`, `warnings` and
 `trace_id`. Log the actual fields returned; not every tool has these fields.
+`rows` is a table: each row is an array of values in `columns` order
+(`row[i]` belongs to `columns[i]`), not an object keyed by column name.
+Name the values with `columns` before using them.
 
 Recipe envelopes include `recipe_id`, `recipe_version`, `params`,
 `outputs`, per-leg `evidence`, scopes, freshness and warnings,

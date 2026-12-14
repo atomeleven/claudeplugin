@@ -342,8 +342,8 @@ def build_plan(profile: dict, today_override: str | None = None) -> dict:
     _require(system in {'ads_profile', 'dsp_advertiser'},
              'account.system must be ads_profile or dsp_advertiser')
     request = profile.get('request')
-    _require(isinstance(request, str) and request.strip(),
-             'request is required: the standing request line copied into user_question')
+    _require(request is None or isinstance(request, str),
+             'request must be text: a one-line note of what the report is for')
 
     report_type = profile.get('report_type')
     _require(report_type in REPORT_TYPES,
@@ -499,7 +499,8 @@ def format_plan(plan: dict) -> str:
         lines.append(f"  window       : {w['start']} → {w['end']} ({w['days']} days, {w['label']}; today {plan['today']})")
     else:
         lines.append(f"  window       : none (as-of modules only; today {plan['today']})")
-    lines.append(f"  user_question: {plan['request']}")
+    if plan['request']:
+        lines.append(f"  request      : {plan['request']}")
     if plan['targets']:
         lines.append(f"  targets      : {json.dumps(plan['targets'])} (narrative only; never passed as parameters)")
     lines.append(f"  output file  : {plan['output_filename']}")

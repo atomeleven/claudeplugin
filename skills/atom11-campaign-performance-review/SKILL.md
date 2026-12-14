@@ -35,7 +35,7 @@ and `run_analysis`. Read
 ## Run the reviewed analysis
 
 1. `search_data_catalog` with intent `campaign performance review target acos
-   movement`; copy the user's complete request into `user_question`.
+   movement`.
 2. Confirm the `campaign_performance_review` recipe; if unavailable, stop.
 3. Call `run_analysis` once with `date_range` plus only the parameters the
    user changed (`rank_metric`, `limit`, `missing_target_policy`,

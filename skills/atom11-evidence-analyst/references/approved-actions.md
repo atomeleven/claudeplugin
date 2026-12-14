@@ -119,10 +119,9 @@ tool, verify the approval against the latest shown proposal.
 
 ## 4. Confirm only the approved proposal
 
-Preserve the exact human reply in the private journal. Copy it unchanged
-into optional `user_question`; this field is diagnostic metadata and is
-not server proof of approval. Use the same returned `interaction_id`
-through request, preview and confirmation when supported.
+Preserve the exact human reply in the private journal; it is not sent to
+Atom11. Use the same returned `interaction_id` through request, preview and
+confirmation when supported.
 
 Call `confirm_actions(proposal_id=...)` once for the approved proposal.
 No independent extra changes, automatic rollback or additional batch may

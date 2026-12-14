@@ -16,9 +16,9 @@ that every action type can execute. Read tools supply account/entity identity.
 |---|---|---|
 | `get_action_capabilities` | `scope_id`, optional `interaction_id` | Reads eligible `families`, `registry_version` and the user's `open_proposals`. |
 | `get_action_schema` | `scope_id`, `family_id`, optional `interaction_id` | Reads `family`, `payload_schema`, `bounds` and `registry_version`. |
-| `propose_actions` | `scope_id`, `family_id`, `ad_type`, `payload`; optional `reason`, `acknowledge_irreversible`, `acknowledge_warnings`, `user_question`, `interaction_id` | Stores a preview without calling Amazon. Can supersede an earlier same-family/ad-type/entity-set proposal in the same user/client context. |
-| `confirm_actions` | `proposal_id`; optional `user_question`, `interaction_id` | Executes the stored proposal or returns its known in-flight/saved outcome. Never call it on an unapproved proposal to inspect state. |
-| `cancel_actions` | Exactly one of `proposal_id` or `scope_id`; optional `user_question`, `interaction_id` | Cancels one or all of the user's open proposals for the scope. No Amazon mutation; needs the human's cancellation intent. |
+| `propose_actions` | `scope_id`, `family_id`, `ad_type`, `payload`; optional `reason`, `acknowledge_irreversible`, `acknowledge_warnings`, `interaction_id` | Stores a preview without calling Amazon. Can supersede an earlier same-family/ad-type/entity-set proposal in the same user/client context. |
+| `confirm_actions` | `proposal_id`; optional `interaction_id` | Executes the stored proposal or returns its known in-flight/saved outcome. Never call it on an unapproved proposal to inspect state. |
+| `cancel_actions` | Exactly one of `proposal_id` or `scope_id`; optional `interaction_id` | Cancels one or all of the user's open proposals for the scope. No Amazon mutation; needs the human's cancellation intent. |
 
 Tool omission or a refused grant means no write workflow is available.
 Do not ask an LLM to grant itself permissions or change deployment settings.
@@ -69,8 +69,7 @@ acknowledge risks automatically to avoid the warning.
 There is no server-stored, cryptographically verified human approval supplied
 by this skill. The server implements two-step client-mediated execution.
 The LLM/client must show the full diff and wait for the human reply.
-`user_question` carries the user's words for diagnostics; setting it to
-"approved" is not authorization.
+No tool argument is authorization: only that reply is.
 
 The skill's required sequence is:
 

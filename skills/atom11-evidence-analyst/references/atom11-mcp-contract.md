@@ -33,8 +33,7 @@ For recipes, read the catalog's required parameters and groups. Supply a
 such as `campaign_not_serving` need no date window.
 
 If present, pass the returned `interaction_id` unchanged through the same
-question and follow-ups. Copy the user's actual words unchanged into optional
-`user_question` on catalog, query and analysis calls. Never invent that text.
+question and follow-ups.
 
 On an ambiguous match, follow the returned clarification. On a partial match,
 resolve the unmatched part. A zero-lexical-match result includes a compact

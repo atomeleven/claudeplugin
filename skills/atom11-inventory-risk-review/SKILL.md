@@ -35,10 +35,9 @@ and `run_analysis`. Read
 ## Run the reviewed analyses
 
 1. `search_data_catalog` with intent `restock priority low stock out of stock
-   campaigns`; copy the user's request into `user_question`. Confirm the
+   campaigns`. Confirm the
    three recipe ids above from the catalog (they may arrive across results).
-2. Call `run_analysis` three times, copying the user's request into
-   `user_question` each time:
+2. Call `run_analysis` three times:
    - `restock_priority` with `max_days_of_cover`, `reorder_target_days`,
      `limit` (only when the user changed a default);
    - `campaign_out_of_stock_products` with no params;

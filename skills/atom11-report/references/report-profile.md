@@ -64,9 +64,9 @@ other project files, or embed it in the scheduled task prompt (see
 
 ## Fields
 
-- `request`: the standing request line, copied unchanged into
-  `user_question` on every MCP call in a scheduled run. Write it the way the
-  client would say it.
+- `request`: optional. A one-line note of what this report is for, written
+  the way the client would say it. It is shown in the plan and stays in the
+  profile; it is never sent to Atom11.
 - `account.display_name`: exactly the display name `get_my_data_scopes`
   returns. `system` is `ads_profile` or `dsp_advertiser`. `timezone` is
   optional; the scope's timezone wins at run time and `plan_report.py` uses

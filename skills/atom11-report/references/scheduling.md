@@ -51,7 +51,7 @@ pastes the scheduled prompt; the skill behaves identically.
    error, ends the run with a plain note naming the display name that was
    expected. Never pick a near match.
 3. Run every planned module in the planned order with the planned
-   parameters; copy `profile.request` into `user_question` on every call;
+   parameters, and
    pass the `interaction_id` from the first result to all later calls.
 4. Apply `cadence.freshness_policy` after the first dated module returns:
    - `shift_to_complete` (default): take the earliest `complete_through`

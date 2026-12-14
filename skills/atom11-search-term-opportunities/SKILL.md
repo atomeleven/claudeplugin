@@ -45,11 +45,10 @@ numbers, the Account Audit skill's waste section is the reference.
 ## Run the reviewed analysis
 
 1. `search_data_catalog` with intent `keyword opportunities harvest and
-   negate`; copy the user's complete request unchanged into `user_question`.
+   negate`.
 2. Confirm the `keyword_opportunities` recipe; if unavailable, stop and say
    so.
-3. Call `run_analysis` once with `date_range` and the parameters above; copy
-   the user's request into `user_question`.
+3. Call `run_analysis` once with `date_range` and the parameters above.
 4. Treat the returned qualification, counts, and completeness as
    authoritative. If the response is an error envelope (`error`/`message`),
    explain and stop.

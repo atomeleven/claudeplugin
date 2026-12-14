@@ -92,9 +92,10 @@ Every HTML page these skills build carries the Atom11 icon and the Atom11 blue.
 - **Changes to your ad account.** Reading is the default. A change is made only
   through Atom11's preview-then-confirm flow, after you have seen the full
   preview and approved it.
-- **Fonts.** The HTML page built by `atom11-deep-audit-actions` loads its font
-  from Google Fonts when you open it. The page's buttons call the Atom11
-  connector under the login of the person who clicks them.
+- **Fonts.** Every HTML page uses the fonts already on your device. Nothing is
+  loaded from another site.
+- **Page buttons.** The buttons on the page built by `atom11-deep-audit-actions`
+  call the Atom11 connector under the login of the person who clicks them.
 
 ## Updates
 

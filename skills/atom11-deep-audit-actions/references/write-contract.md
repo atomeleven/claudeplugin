@@ -15,9 +15,9 @@ that every action type can execute. Read tools supply account/entity identity.
 | Tool | Inputs | Effect |
 |---|---|---|
 | `get_action_capabilities` | `scope_id`, optional `interaction_id` | Reads eligible `families`, `registry_version` and the user's `open_proposals`. |
-| `get_action_schema` | `scope_id`, `family_id`, optional `interaction_id` | Reads `family`, `payload_schema`, `bounds` and `registry_version`. |
+| `get_action_schema` | `scope_id`, `family_id`, optional `variant`, `interaction_id` | Reads `family`, `payload_schema`, `bounds` and `registry_version`. When the result has `schema_variants`, call again with `variant` set to one of its names for that variant's full schema. |
 | `propose_actions` | `scope_id`, `family_id`, `ad_type`, `payload`; optional `reason`, `acknowledge_irreversible`, `acknowledge_warnings`, `interaction_id` | Stores a preview without calling Amazon. Can supersede an earlier same-family/ad-type/entity-set proposal in the same user/client context. |
-| `confirm_actions` | `proposal_id`; optional `interaction_id` | Executes the stored proposal or returns its known in-flight/saved outcome. Never call it on an unapproved proposal to inspect state. |
+| `confirm_actions` | `proposal_id`; optional `acknowledge_warnings`, `interaction_id` | Executes the stored proposal or returns its known in-flight/saved outcome. Never call it on an unapproved proposal to inspect state. |
 | `cancel_actions` | Exactly one of `proposal_id` or `scope_id`; optional `interaction_id` | Cancels one or all of the user's open proposals for the scope. No Amazon mutation; needs the human's cancellation intent. |
 
 Tool omission or a refused grant means no write workflow is available.
@@ -83,9 +83,11 @@ requires another confirmation cycle. No autonomous scheduled execution,
 conditional "execute when ACOS rises", or automatic rollback is supported
 by this skill; monitoring can only bring a proposed change back for review.
 
-An irreversible warning needs explicit acknowledgement before preparing the
-acknowledged preview, followed by final approval after showing that preview.
-The same separation applies to warning acknowledgement.
+An irreversible action needs explicit acknowledgement before preparing the
+acknowledged preview (`acknowledge_irreversible` on `propose_actions`),
+followed by final approval after showing that preview. A warning is
+acknowledged differently: the human's yes goes on the same proposal as
+`acknowledge_warnings=true` on `confirm_actions`, with no new proposal.
 
 ## What confirmation rechecks
 
@@ -111,6 +113,7 @@ Refusals use `code`, `message` and `details`.
 | Returned outcome | Required handling |
 |---|---|
 | `EXECUTED` with matching successful per-entity records and audit evidence | Report execution recorded by Atom11. Native saved-state readback remains a separate verification. |
+| `STARTED` | The work runs on in the background. Report it as started, not finished. Call `confirm_actions` again with the same proposal ID after about a minute to read the result; never re-propose. |
 | `PARTIAL` | Identify successful and failed entities. Stop remaining batch work. No automatic retry or rollback; a revised change needs a new preview and approval. |
 | `FAILED` | Report actual failed entities and errors. `audit_verified: true` can verify a failure; it does not mean success. A new attempt needs review, a new preview and approval. |
 | `OUTCOME_UNKNOWN` or `outcome_unknown` | Outcome uncertain. Stop writes on the affected account and request reconciliation using recorded history and native state; never duplicate the change. |
@@ -119,7 +122,7 @@ Refusals use `code`, `message` and `details`.
 | `proposal_in_flight` on propose/cancel, or generic transport loss | Do not assume a live confirm happened. Inspect the operation context/open proposals/history. Repeat only a known safe authorized cancellation; never use confirm to inspect a pending unapproved proposal. |
 | `not_permitted` / `family_disabled` | Stop. Do not adjust grants, roles, tiers, scopes or use a different channel to bypass the restriction. |
 | `policy_rejected` / `invalid_payload` | Explain the actual rejection. Any revised values, entities or batch require a revised preview and new approval; do not silently clamp or split. |
-| `acknowledgement_required` | Show the actual reason/warnings and collect the human's answer. An acknowledgement is not the final approval. |
+| `acknowledgement_required` | Show the actual reason/warnings and collect the human's answer. For warnings, a yes goes back as `confirm_actions` with `acknowledge_warnings=true` on the same proposal ID. For an irreversible action, a yes allows a new proposal with `acknowledge_irreversible=true`, which then needs its own final approval. |
 | `store_unavailable` / `internal_error` / `proposal_not_found` | Stop and preserve evidence. Do not infer successful execution or manufacture a replacement proposal. |
 
 Safe result recovery uses the same ID only when the conversation/journal

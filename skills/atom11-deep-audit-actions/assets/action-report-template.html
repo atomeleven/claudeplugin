@@ -558,7 +558,6 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
         ad_type: change.ad_type,
         payload: kind === "undo" ? { proposal_id: c.appliedProposalId } : change.payload,
         reason: (kind === "undo" ? "Undo from the deep-audit report: " : "From the deep-audit report: ") + change.reason,
-        user_question: (kind === "undo" ? "Undo: " : "Take action: ") + change.label,
       }));
       if (!prop || !prop.proposal_id || !prop.diff) {
         return fail(id, kind, "No preview", "Atom11 didn't return a preview, so this can't go ahead." + refusalText(prop));
@@ -667,7 +666,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     let msg;
     let tone = "ok";
     try {
-      await call("cancel_actions", withIx({ proposal_id: c.proposal.proposal_id, user_question: "No, cancel preview: " + change.label }));
+      await call("cancel_actions", withIx({ proposal_id: c.proposal.proposal_id }));
       msg = undo ? "Undo preview cancelled. The change stays applied." : "Preview cancelled. Nothing was changed on Amazon.";
     } catch (err) {
       tone = "warn";
@@ -702,7 +701,6 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
       const r = await call("confirm_actions", withIx({
         proposal_id: c.proposal.proposal_id,
         acknowledge_warnings: hasWarnings,
-        user_question: (undo ? "Yes, undo: " : "Yes, apply: ") + change.label,
       }));
       handleOutcome(id, r);
     } catch (err) {

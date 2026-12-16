@@ -12,7 +12,7 @@ Generate my recurring Atom11 report using the atom11-report skill in scheduled m
 Steps:
 1. Save the profile JSON below to a file named report-profile.json and run the skill's scripts/plan_report.py with --profile report-profile.json. If it reports an error, reply with that message and stop.
 2. Call get_my_data_scopes and select the account whose display name exactly equals the profile's account.display_name. If there is no exact match, reply naming the expected display name and stop.
-3. Run every planned module in the planned order with the planned parameters. Save each raw response as its own evidence file. Copy the profile's "request" line into user_question on every call, and pass the interaction_id from the first result to every later call.
+3. Run every planned module in the planned order with the planned parameters. Save each raw response as its own evidence file. Pass the interaction_id from the first result to every later call.
 4. Apply the profile's freshness policy, compose the report document, and render it with the skill's scripts/render_report.py with verification on. Fix the document if verification fails; never edit the evidence.
 5. Reply with: the HTML report file, the exact reporting window, the verdict, up to five evidence-backed review priorities, any data-completeness caveat, and which freshness rule applied. If a module failed, name it and the reason. Never show scope, trace, recipe, dataset or interaction identifiers.
 

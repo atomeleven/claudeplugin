@@ -111,9 +111,7 @@ For every module:
    `get_my_data_scopes` already tells you which module groups can run at
    all (no `DIGITAL_SHELF` means no digital-shelf modules, and so on).
 2. Call `run_analysis` once (or `get_data_schema` once then `query_data`) with
-   the window and only the parameters the user or profile changed. Copy the
-   user's complete request unchanged into `user_question` on every call; in a
-   scheduled run that is the profile's standing request line. Pass the
+   the window and only the parameters the user or profile changed. Pass the
    `interaction_id` from the first result to every further call in this run.
 3. Save the exact JSON response to its own file, unedited. These files are
    the evidence the renderer verifies against.

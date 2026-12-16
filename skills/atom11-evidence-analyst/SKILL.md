@@ -63,8 +63,7 @@ partial and unavailable catalog matches explicitly.
 
 For analysis, use the five read tools named above. Follow action-family cards
 only in an explicitly requested change workflow under the approval boundary. Pass returned
-`interaction_id` through the same question where supported. Optional
-`user_question` must be copied from the user's words unchanged.
+`interaction_id` through the same question where supported.
 
 ## 3. Query safely
 

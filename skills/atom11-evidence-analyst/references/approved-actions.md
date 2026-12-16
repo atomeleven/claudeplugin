@@ -80,12 +80,20 @@ payload. It stores a preview and does not submit a live change to Amazon.
 It can supersede an earlier proposal with the same entity set: explain a
 replacement before requesting it and retain returned superseded IDs.
 
-Use `acknowledge_warnings` only after showing the actual warnings and
-receiving the requested human answer/acknowledgement. Use
-`acknowledge_irreversible` only after explicit acknowledgement of that
-action's actual irreversibility. These acknowledgements permit preparing
-an acknowledged preview; they do not authorize execution. After re-proposing,
-show the new full preview and obtain a new final approval.
+A warning on a preview (a bid or budget moved beyond the guideline, a rule
+that acts on the same entity) never needs a new proposal. Show the warning,
+ask its question, and if the human agrees pass their yes as
+`confirm_actions(proposal_id=..., acknowledge_warnings=true)` on that same
+proposal. Without the flag a warned proposal answers
+`acknowledgement_required` and nothing runs. Re-propose only to change the
+payload.
+
+Irreversibility is different. A family with `irreversible: true` and
+`undo_supported` "no" cannot be undone; with "partial", undo restores only
+what its `undo_restrictions` list. Say which, wait for the human's explicit
+yes, and only then propose with `acknowledge_irreversible=true`. That
+permits preparing the preview; it does not authorize execution. Never set
+either flag on your own or to get past a refusal.
 
 If no complete preview or proposal ID is returned, execution remains blocked.
 Do not construct a replacement preview and treat it as server-approved.
@@ -112,6 +120,17 @@ console edits between syncs may not be detectable. If recent console edits
 are known or current state cannot be established to the user's required
 standard, obtain fresh native read evidence or stop.
 
+Write warnings in short plain words. Keep every rule name, number, time and
+follow-up question; leave out internal kind names and ids. Warnings of one
+kind may share a table. Never drop a warning.
+
+The result's `approval_choices` holds the question to ask and its options,
+each with the tool to call if the human picks it; `show_first` says what the
+message must contain before the question. Put the preview and the question
+in one message, as plain text, and name the options. Do not ask the approval
+question through a selectable-options tool: it can show the buttons without
+the preview. Never pick an option for the human.
+
 Ask, for example: "Do you approve applying exactly this preview to
 <account>?" If several proposals are shown, ask for specific batch labels.
 End the turn and wait for the human reply. Before calling any live-write
@@ -123,7 +142,12 @@ Preserve the exact human reply in the private journal; it is not sent to
 Atom11. Use the same returned `interaction_id` through request, preview and
 confirmation when supported.
 
-Call `confirm_actions(proposal_id=...)` once for the approved proposal.
+Call `confirm_actions(proposal_id=...)` once for the approved proposal, with
+`acknowledge_warnings=true` when the preview carried warnings and the human
+agreed to them. A status of `STARTED` means the work runs on in the
+background: say it has started, not finished, and call `confirm_actions`
+again with the same proposal ID after about a minute to read the result.
+Never re-propose it.
 No independent extra changes, automatic rollback or additional batch may
 follow. For multiple explicitly approved proposals, submit serially;
 revalidate approval/expiry for each and stop on a failure, partial result

@@ -11,7 +11,7 @@
     {
       "name": "atom11",
       "source": "./",
-      "description": "Run your Amazon Ads and retail work from a conversation, on your own Atom11 data. Ask in plain words for weekly and monthly business reviews, full account audits, campaign rankings against target ACOS, search terms to harvest or block, restock risks and charts. Reports come as clean HTML pages. Reading is the default: a change to a bid, budget, status or negative is applied only after you see the full preview and say yes. Needs an Atom11 account and the Atom11 connector.",
+      "description": "Run your Amazon Ads and retail work from a conversation, on your own Atom11 data. Ask in plain words for weekly and monthly business reviews, full account audits, campaign rankings against target ACOS, search terms to harvest or block, restock risks, daily alerts and charts. Reports come as clean HTML pages. Reading is the default: a change to a bid, budget, status or negative is applied only after you see the full preview and say yes. Needs an Atom11 account and the Atom11 connector.",
       "category": "marketing",
       "tags": [
         "amazon-ads",
@@ -21,6 +21,7 @@
         "inventory",
         "reporting",
         "audit",
+        "alerts",
         "charts"
       ]
     }

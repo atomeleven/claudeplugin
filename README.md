@@ -50,6 +50,7 @@ claude plugin install atom11@atom11-plugins
 | Skill | What it does | Changes your account? |
 |---|---|---|
 | `atom11-deep-audit-actions` | Full Amazon Ads audit as an HTML page, with a Take action button beside each recommended change and Undo after a change is applied | Yes, only the change you click, after its preview and your Yes |
+| `atom11-alerts` | A daily or weekly alert page for one account: what went wrong, what is working and what to change, with a Take action button where Atom11 can make the change, Snooze, and a follow-up on fixes already made. Runs on a schedule you set and can send a short Slack message and email with the link | Yes, only the change you click, after its preview and your Yes |
 | `atom11-amazon-ads-deep-audit` | The same end-to-end audit in the chat: scope, data freshness, spend coverage, retail readiness, causes and an approval-ready change list | Only if you ask, after preview and approval |
 | `atom11-report` | Any report as an HTML brief: weekly or monthly business review, campaigns, search terms, products, inventory, DSP, placements, dayparting, SQP and more. Can run on a schedule | No |
 | `atom11-inventory-risk-review` | Restock priorities, plus campaigns and ad groups advertising out-of-stock or low-stock products, as an HTML brief | No |
@@ -62,6 +63,7 @@ claude plugin install atom11@atom11-plugins
 
 - "Build my weekly business review for my US account for the last 7 complete days."
 - "Run a deep audit of my Sponsored Ads for the last 30 days, with Take action buttons."
+- "Set up daily alerts for my US account."
 - "Which products will run out of stock soon, and which campaigns still advertise them?"
 - "Which search terms should become keywords, and which spend money with no orders?"
 - "Rank my campaigns for last month against a 25% target ACOS."
@@ -94,8 +96,15 @@ Every HTML page these skills build carries the Atom11 icon and the Atom11 blue.
   preview and approved it.
 - **Fonts.** Every HTML page uses the fonts already on your device. Nothing is
   loaded from another site.
-- **Page buttons.** The buttons on the page built by `atom11-deep-audit-actions`
-  call the Atom11 connector under the login of the person who clicks them.
+- **Page buttons.** The buttons on the pages built by `atom11-deep-audit-actions`
+  and `atom11-alerts` call the Atom11 connector under the login of the person who
+  clicks them.
+- **Scheduled alerts.** `atom11-alerts` runs on a schedule only after you set one
+  up in Claude yourself. Its page keeps a small memory in the page's own
+  database: the alerts from the last run and what you snoozed. If you give a
+  Slack channel or email addresses during setup, each run sends one short
+  message with the top alerts and the page link, only to those, through your own
+  Slack and Gmail connectors. Without them, nothing is sent.
 
 ## Updates
 

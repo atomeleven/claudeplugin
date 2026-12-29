@@ -1,0 +1,68 @@
+{
+  "profile_version": 1,
+  "account": {
+    "display_name": "Acme Home | US",
+    "marketplace": "US",
+    "timezone": "America/Los_Angeles"
+  },
+  "goal": {
+    "metric": "acos",
+    "target": 0.25,
+    "use_campaign_targets": true
+  },
+  "topics": {
+    "budget": true,
+    "spend_sales": true,
+    "acos": true,
+    "not_serving": true,
+    "wasted_terms": true,
+    "stock": true,
+    "automation": true,
+    "winners": false,
+    "keyword_cpc": false,
+    "pacing": false,
+    "total_sales": true,
+    "buy_box": true,
+    "price_rating": true,
+    "placement": false,
+    "organic_rank": false,
+    "recommendations": false
+  },
+  "limits": {
+    "budget_days_out": 2,
+    "budget_before_hour": 20,
+    "budget_min_spend": 12,
+    "budget_raise_pct": 20,
+    "move_pct": 30,
+    "move_min_spend": 12,
+    "acos_over_pct": 20,
+    "acos_min_spend": 36,
+    "bid_step_pct": 15,
+    "waste_clicks": 15,
+    "waste_min_spend": 12,
+    "low_stock_days": 14,
+    "total_move_pct": 25,
+    "tacos_rise_pct": 20,
+    "buy_box_min_pct": 90,
+    "buy_box_min_sessions": 100,
+    "price_change_pct": 10,
+    "rating_min": 4.0,
+    "max_alerts": 15,
+    "snooze_days": 7,
+    "wait_days": 7
+  },
+  "rest_as_suggested": false,
+  "delivery": {
+    "slack_channel": "#amazon-ads",
+    "email": [
+      "team@example.com"
+    ],
+    "page_url": null
+  },
+  "schedule": {
+    "frequency": "daily",
+    "run_time": "08:30",
+    "weekly_report": true,
+    "weekly_day": "Monday"
+  }
+}
